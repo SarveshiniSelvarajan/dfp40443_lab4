@@ -6,6 +6,9 @@ $success = false;
 
 $name = trim((string) filter_input(INPUT_POST, 'name'));
 
+$emailValue = trim((string) filter_input(INPUT_POST, 'email'));
+$email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
+
 $rating = filter_input(INPUT_POST, 'rating', FILTER_VALIDATE_INT, [
     'options' => ['min_range' => 1, 'max_range' => 5],
 ]);
@@ -19,6 +22,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($name === '' || mb_strlen($name) > 50) {
         $errors[] = 'Isi nama (tidak melebihi 50 aksara).';
+    }
+
+    if (!is_string($email)) {
+        $errors[] = 'Masukkan alamat e-mel yang sah.';
     }
 
     if (!is_int($rating)) {
@@ -49,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     <p>
         Terima kasih, <?= escape($name) ?>.
+        E-mel: <?= escape($emailValue) ?>.
         Penilaian anda: <?= $rating ?>.
     </p>
 
@@ -65,6 +73,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p>
             Nama:
             <input name="name" value="<?= escape($name) ?>">
+        </p>
+
+        <p>
+            E-mel:
+            <input type="text" name="email"
+                   value="<?= escape($emailValue) ?>">
         </p>
 
         <p>
